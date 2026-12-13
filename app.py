@@ -23,7 +23,7 @@ import base64
 app = Flask(__name__)
 
 # Configure Gemini API
-genai.configure(api_key="AIzaSyCRSTkuwGQ9bQBz1ed-MGFSR-O6mfO4YxQ")
+genai.configure(api_key=os.environ.get("GEMINI_API_KEY", "YOUR_GEMINI_API_KEY"))
 gemini_model = genai.GenerativeModel("gemini-2.0-flash")
 
 # Load YOLO models
